@@ -11,7 +11,7 @@ fn main() -> ! {
     let timer1 = peripherals.TC1;
     let pins = arduino_hal::pins!(peripherals);
     driver::enable_fast_pwm(&timer1, pins.d10, prescale_mode);
-    const A_4: u32 = 440; // hz
+    const A_4: u32 = 440; // todo: test 110, 880
     play_tone(A_4, prescale_mode, timer1);
 
     loop {}
@@ -29,3 +29,6 @@ fn play_tone(
     let top = (timer_clock / target_frequency) as u16 - 1;
     driver::set_top(&timer1, top);
 }
+
+// todo: abtasten/pcm-signal erzeugen
+// 40K abtastrate
